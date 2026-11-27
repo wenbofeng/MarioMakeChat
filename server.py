@@ -1,6 +1,7 @@
 import os
-
-from torch import NoneType
+os.environ["GGML_METAL"] = "0"
+os.environ["GGML_METAL_DEVICES"] = ""
+os.environ["LLAMA_METAL"] = "0"
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
@@ -144,7 +145,7 @@ logging.getLogger('werkzeug').setLevel(logging.ERROR)
 flask.cli.show_server_banner = lambda *args, **kwargs: None
 
 # ================== 配置 ==================
-CTX_SIZE = 4096
+CTX_SIZE = 8192
 THREADS = 4
 MAX_TOKENS = 500
 TEMPERATURE = 0.7
@@ -551,32 +552,51 @@ DEFAULT_MODEL = "3B Q4_K_M"
 
 class ModelManager:
     def __init__(self):
+        global CTX_SIZE, THREADS
+
         self.llm = None
         self.current_engine = "llama_cpp"
         self.current_model_name = ""
+        self.n_ctx = CTX_SIZE
+        self.n_threads = THREADS
+
+    def _llama_kwargs(self, model_path):
+        kwargs = dict(
+            model_path=model_path,
+            n_ctx=1024,
+            n_threads=4,      # i9 八核，留核心给系统
+            n_batch=512,
+            use_mlock=False,
+            verbose=False,
+        )
+        # Intel Mac 默认走 CPU；如果你的环境支持 Metal 可改成 -1
+        kwargs["n_gpu_layers"] = int(os.environ.get("MOMO_GPU_LAYERS", "0"))
+        return kwargs
 
     def load_local_gguf(self, model_name, model_path):
-        # 防御：如果路径带 ollama: 前缀，自动转交处理
         if model_path and model_path.startswith("ollama:"):
-            actual_ollama_name = model_path.replace("ollama:", "")
-            self.set_ollama_engine(actual_ollama_name)
+            self.set_ollama_engine(model_path.replace("ollama:", ""))
             return
-
-        # 如果已经是当前模型，直接跳过，防止重复加载卡死
         if self.current_engine == "llama_cpp" and self.current_model_name == model_name:
             return
-            
         if self.llm is not None:
             del self.llm
             gc.collect()
-        
-        self.llm = Llama(
-            model_path=model_path,
-            n_ctx=1024,
-            n_threads=2,
-            n_batch=64,
-            use_mlock=False  
-        )
+
+        kwargs = self._llama_kwargs(model_path)
+
+        # 先尝试：flash_attn + KV cache q8_0
+        try:
+            self.llm = Llama(
+                **kwargs,
+                flash_attn=True,
+                type_k=8,   # GGML_TYPE_Q8_0
+                type_v=8,
+            )
+        except Exception:
+            # 老版本参数不支持，回退
+            self.llm = Llama(**kwargs)
+
         self.current_engine = "llama_cpp"
         self.current_model_name = model_name
 
@@ -607,8 +627,10 @@ class ModelManager:
                     "prompt": prompt,
                     "stream": False,
                     "options": {
+                        "num_ctx": 1024,      # 固定，别动态变
+                        "num_batch": 512,
                         "temperature": kwargs.get("temperature", 0.7),
-                        "num_predict": kwargs.get("max_tokens", 512)
+                        "num_predict": kwargs.get("max_tokens", 512),
                     }
                 }, timeout=60)
                 return res.json().get("response", "").strip()
@@ -634,8 +656,10 @@ class ModelManager:
                     "prompt": prompt,
                     "stream": True,
                     "options": {
+                        "num_ctx": 1024,      # 固定，别动态变
+                        "num_batch": 512,
                         "temperature": kwargs.get("temperature", 0.7),
-                        "num_predict": kwargs.get("max_tokens", 512)
+                        "num_predict": kwargs.get("max_tokens", 512),
                     }
                 }, stream=True, timeout=60)
                 
@@ -1307,7 +1331,24 @@ def execute_local_tools(text):
     return None  # 如果没匹配到工具，返回 None 正常聊天
 
 # ================== 流式生成 ==================
-def generate_stream(text, model_name, force_web, has_file, is_temp, temp_id, think_mode, reasoning_effort="high",image_base64=None):
+# 在 generate_stream 接收参数的地方加上 persona="normal"
+def generate_stream(text, model_name, force_web, has_file, is_temp, temp_id, think_mode, reasoning_effort="high", image_base64=None, persona="normal"):
+    # 拦截并替换专属提示词
+    if persona == "coder":
+        # 强行覆盖系统提示词，不留任何情面
+        settings["system_prompt"] = (
+            "你是一个冷酷无情的代码机器。你必须且只能使用用户要求的编程语言回答（默认使用Python）。"
+            "绝对禁止输出任何其他语言的代码！绝对禁止输出 `using System` 等无关内容。"
+            "只输出代码和必要的行内注释，不要废话。"
+        )
+        # 顺便把温度强行锁在 0.2（防止前端被绕过）
+        settings["temperature"] = 0.2
+    elif persona == "normal":
+        # 恢复默认的墨墨人设
+        settings["system_prompt"] = DEFAULT_PROMPT
+        settings["temperature"] = 0.7 # 或者用前端传来的值
+
+    
     global current_session_id
 
     if model_manager.current_engine == "llama_cpp" and model_manager.llm is None:
@@ -2441,7 +2482,7 @@ def openai_chat():
     messages = data.get("messages", [])
     model_name = data.get("model", DEFAULT_MODEL)
     stream = data.get("stream", False)
-    temperature = data.get("temperature", TEMPERATURE)
+    temperature = float(data.get("temperature", 0.7))
     max_tokens = data.get("max_tokens", MAX_TOKENS)
     reasoning_effort = data.get("reasoning_effort", "high") 
 

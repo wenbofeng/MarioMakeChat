@@ -19,6 +19,57 @@
           </button>
           <div id="userDropdown"></div>
         </div>
+        <div class="persona-menu">
+          <button class="menu-btn" onclick="toggleMenu()">
+            🐺 墨墨大家族 ▼
+          </button>
+          <div id="persona-list" style="display: none">
+            <!-- 这是你原来发的按钮 -->
+            <button class="persona-btn" onclick="switchPersona('coder')">
+              💻 语言墨墨
+            </button>
+
+            <div
+              id="lang-selector"
+              style="
+                display: none;
+                padding: 10px;
+                background: #1e1e24;
+                border-radius: 8px;
+                margin-top: 8px;
+                width: 100%;
+                box-sizing: border-box;
+              "
+            >
+              <div style="font-size: 12px; color: #aaa; margin-bottom: 8px">
+                请选择要锁定的编程语言：
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                <button class="lang-btn active" onclick="setLang('Python')">
+                  🐍 Python
+                </button>
+                <button class="lang-btn" onclick="setLang('C')">🔧 C</button>
+                <button class="lang-btn" onclick="setLang('C++')">
+                  ⚙️ C++
+                </button>
+                <button class="lang-btn" onclick="setLang('JavaScript')">
+                  🌐 JS
+                </button>
+                <button class="lang-btn" onclick="setLang('HTML')">
+                  🎨 HTML
+                </button>
+                <button class="lang-btn" onclick="setLang('C#')">🎮 C#</button>
+                <button class="lang-btn" onclick="setLang('R')">📊 R</button>
+              </div>
+            </div>
+            <button class="persona-btn" onclick="switchPersona('writer')">
+              ✍️ 写作墨墨
+            </button>
+            <button class="persona-btn" onclick="switchPersona('normal')">
+              🐋 默认墨墨
+            </button>
+          </div>
+        </div>
         <button
           id="topDownloadBtn"
           class="icon-btn"
@@ -367,7 +418,7 @@
       </div>
     </div>
 
-    <script src="/static/app.js?v=10004"></script>
+    <script src="/static/app.js" defer></script>
 
     <link id="hljs-theme" rel="stylesheet" href="/static/github-dark.min.css" />
     <div

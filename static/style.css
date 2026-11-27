@@ -1,3 +1,44 @@
+/* 墨墨大家族按钮样式 */
+.persona-btn {
+  padding: 6px 12px;
+  background: #2d2d3a;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.persona-btn:hover {
+  background: #3a3a4a;
+}
+.persona-btn.active {
+  background: #4a90e2;
+  color: #fff;
+  border-color: #4a90e2;
+  font-weight: bold;
+}
+
+/* 语言小按钮样式 */
+.lang-btn {
+  padding: 4px 8px;
+  background: #222;
+  color: #aaa;
+  border: 1px solid #333;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.lang-btn:hover {
+  background: #333;
+}
+.lang-btn.active {
+  background: #f1c40f;
+  color: #111;
+  border-color: #f1c40f;
+  font-weight: bold;
+}
+
 /* 时间分组 */
 .group-header {
   padding: 8px 10px;

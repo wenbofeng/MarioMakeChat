@@ -30,6 +30,45 @@ const DEFAULT_TEMPLATES = [
   { icon: "❓", label: "列要点", prompt: "请把以下内容整理成要点：\n" },
 ];
 
+// ==================== 墨墨大家族 ====================
+let currentPersona = "normal";
+let currentLang = "Python";
+
+// 1. 切换大角色（只管变量和样式，绝对不碰任何滑块）
+function switchPersona(persona) {
+  currentPersona = persona;
+
+  document.querySelectorAll(".persona-btn").forEach((btn) => {
+    btn.classList.remove("active");
+  });
+  if (window.event && window.event.target) {
+    window.event.target.classList.add("active");
+  }
+
+  const langSelector = document.getElementById("lang-selector");
+  if (langSelector) {
+    langSelector.style.display = persona === "coder" ? "block" : "none";
+  }
+
+  const tempSlider = document.getElementById("tempSlider");
+  if (tempSlider) {
+    tempSlider.style.opacity = persona === "coder" ? "0.5" : "1";
+    tempSlider.style.pointerEvents = persona === "coder" ? "none" : "auto";
+  }
+}
+
+// 2. 切换具体语言
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.classList.remove("active");
+  });
+  if (window.event && window.event.target) {
+    window.event.target.classList.add("active");
+  }
+  console.log("当前锁定的编程语言是: " + lang);
+}
+
 function formatMessage(text) {
   // 把思考过程变成灰色的折叠区域
   text = text.replace(
@@ -792,6 +831,17 @@ async function send(regen = false) {
     formData.append("message", text);
     formData.append("model", modelSelect.value);
     formData.append("web", document.getElementById("web").checked);
+
+    // 👇 核心降维打击：如果选了语言墨墨，无论 UI 上温度是多少，强行给后端传 0.2！
+    const finalTemp =
+      currentPersona === "coder"
+        ? 0.2
+        : parseFloat(document.getElementById("tempSlider").value || 0.7);
+    formData.append("temperature", finalTemp);
+
+    formData.append("persona", currentPersona);
+    formData.append("language", currentLang);
+
     if (file) formData.append("file", file);
     if (isTemp) {
       formData.append("temp", "true");
@@ -4466,5 +4516,17 @@ async function showDownloadPanel() {
     });
   } catch (e) {
     console.error("获取模型状态失败", e);
+  }
+}
+
+// 控制折叠菜单的开关
+function toggleMenu() {
+  const list = document.getElementById("persona-list");
+  if (list) {
+    if (list.style.display === "none" || list.style.display === "") {
+      list.style.display = "block";
+    } else {
+      list.style.display = "none";
+    }
   }
 }

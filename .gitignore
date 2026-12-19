@@ -20,3 +20,10 @@ users/*.zip
 *.dmg
 *.gguf
 MarioMakeChat-Windows.zip
+
+venv/
+main
+users/default/sessions/*.json
+docs/.rag_cache.npz
+__pycache__/
+*.log

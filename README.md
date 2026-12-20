@@ -10,11 +10,6 @@ Check the README for download links!
 [![Release](https://img.shields.io/github/v/release/wenbofeng/MarioMakeChat)](https://github.com/wenbofeng/MarioMakeChat/releases)
 [![Star](https://img.shields.io/github/stars/wenbofeng/MarioMakeChat?style=social)](https://github.com/wenbofeng/MarioMakeChat)
 
-<<<<<<< Updated upstream
-<<<<<<< HEAD
-
-=======
->>>>>>> Stashed changes
 > ⚡ 完全离线、无需联网、保护隐私的 AI 助手。基于 Qwen2.5 与 Flask 打造，支持本地 RAG 知识库、Ollama 热切换、多模态视觉，内置 **Scratch 极速联动** 与 **微积分扩展**！现已完美支持 macOS 与 Windows 双平台独立运行。
 
 ## 🚀 V10.3.0 Pro 2FS 震撼发布
@@ -27,10 +22,8 @@ Check the README for download links!
 
 > ⚡ 完全离线、无需联网、保护隐私的 AI 助手。基于 Qwen2.5 与 Flask 打造，支持本地 RAG 知识库、Ollama 热切换、视觉多模态，以及 **Scratch 极速联动与微积分扩展**！现已完美支持 macOS 与 Windows 双平台独立运行发布！
 
-=======
 > ⚡ 完全离线、无需联网、保护隐私的 AI 助手。基于 Qwen2.5 与 Flask 打造，支持本地 RAG 知识库、Ollama 热切换、视觉多模态，以及 **Scratch 极速联动与微积分扩展**！现已完美支持 macOS 与 Windows 双平台独立运行发布！
 
->>>>>>> 437eab8 (docs: 🎂 更新 README 生日版，添加生日代码，并完善 .gitignore)
 ## 🎂 V10.3.0 Birthday Edition 震撼发布
 
 这不仅是新版本，也是三年级开发者送给自己的生日献礼！
@@ -43,17 +36,12 @@ Check the README for download links!
 请前往 [Releases](https://github.com/wenbofeng/MarioMakeChat/releases) 页面，或通过网盘链接下载最新版：
 
 ### 🍎 macOS 用户 (macOS 10.15+)
-<<<<<<< HEAD
-=======
 👉 **下载 `墨墨AI_v10.3.0.dmg`** *(或使用夸克网盘链接)*
->>>>>>> 437eab8 (docs: 🎂 更新 README 生日版，添加生日代码，并完善 .gitignore)
 
 👉 **下载文件：`MarioMakeChat-Mac.dmg`**
-<<<<<<< Updated upstream
 *   **安装步骤**：双击挂载 dmg，将“墨墨AI”拖入 Applications 文件夹。
 *   **⚠️ 解除拦截**：首次打开若提示“已损坏”，请在终端运行：
     `sudo xattr -cr /Applications/墨墨AI.app`
-=======
 
 - **安装步骤**：双击挂载 dmg，将“墨墨AI”拖入 Applications 文件夹。
 - **⚠️ 解除拦截**：首次打开若提示“已损坏”，请在终端运行：
@@ -65,7 +53,6 @@ Check the README for download links!
 _(进入页面后，点击最新一次绿色的 `Build Windows EXE` 记录，在页面最底部点击 `MarioMakeChat-Windows.zip` 即可下载)_
 👉 **下载 `墨墨AI_v10.3.0.dmg`** _(或使用夸克网盘链接)_
 
->>>>>>> Stashed changes
 1. 下载 `.dmg` 文件后双击打开。
 2. 将 **墨墨AI.app** 拖拽到 **Applications (应用程序)** 文件夹中。
 3. **⚠️ 首次启动提示“已损坏”？** 由于本项目为个人开源项目，未购买苹果开发者签名。请打开 Mac 终端，运行以下命令解除拦截：
@@ -93,7 +80,6 @@ _(进入页面后，点击最新一次绿色的 `Build Windows EXE` 记录，在
 ## ✨ 核心特性 (Features)
 
 - 🧠 **完全离线**：基于 llama-cpp-python 与 Ollama，断网状态下依然能陪你聊天。
-<<<<<<< HEAD
 - 🔄 **多模型热切换**：网页端一键下载并切换 1.5B/3B 模型。
 - 📚 **本地知识库 (RAG)**：支持上传 PDF/TXT/MD，让 AI 基于你的私有文档回答。
 - 🎮 **Scratch 联动**：支持 TurboWarp，内置 `momo-extension.js`，通过 WebSocket 让你的游戏角色拥有极低延迟的 AI 大脑。
@@ -101,7 +87,7 @@ _(进入页面后，点击最新一次绿色的 `Build Windows EXE` 记录，在
 - 🔄 **一键模型管家**：网页端零门槛下载 1.5B/3B 模型，实时进度条，自动热加载。
 - 📚 **本地知识库 (RAG)**：支持上传 PDF/TXT/MD，让 AI 基于你的私有文档回答。
 - 🎮 **Scratch 联动**：支持 TurboWarp，内置 `momo-extension.js`，通过 WebSocket 让你的游戏角色拥有极低延迟的 AI 大脑。
-=======
+
 - 🔄 **一键模型管家**：网页端零门槛下载 1.5B/3B 模型，实时进度条，自动热加载。
 - 📚 **本地知识库 (RAG)**：支持上传 PDF/TXT/MD，让 AI 基于你的私有文档回答。
 - 🎮 **Scratch 联动**：支持 TurboWarp，内置 `momo-extension.js`，通过 WebSocket 让你的游戏角色拥有极低延迟的 AI 大脑。
@@ -130,14 +116,8 @@ _(进入页面后，点击最新一次绿色的 `Build Windows EXE` 记录，在
 本项目采用 [MIT License](LICENSE) 协议开源。你可以自由地使用、修改和分发。
 
 ---
-<<<<<<< Updated upstream
 *Made with ❤️ by FMC SMO (A 3rd-grade developer)*
-<<<<<<< HEAD
 *如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下！*
-=======
-*如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下！*
->>>>>>> 437eab8 (docs: 🎂 更新 README 生日版，添加生日代码，并完善 .gitignore)
-=======
 
 _Made with ❤️ by FMC SMO (A 3rd-grade developer)_
 _如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下！_

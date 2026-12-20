@@ -43,10 +43,6 @@ Check the README for download links!
 *   **⚠️ 解除拦截**：首次打开若提示“已损坏”，请在终端运行：
     `sudo xattr -cr /Applications/墨墨AI.app`
 
-- **安装步骤**：双击挂载 dmg，将“墨墨AI”拖入 Applications 文件夹。
-- **⚠️ 解除拦截**：首次打开若提示“已损坏”，请在终端运行：
-  `sudo xattr -cr /Applications/墨墨AI.app`
-
 ### 🪟 Windows 用户 (Windows 10/11)
 
 👉 **请点击此处下载：[前往 Actions 获取最新的 Windows 安装包](https://github.com/wenbofeng/MarioMakeChat/actions)**
@@ -58,16 +54,6 @@ _(进入页面后，点击最新一次绿色的 `Build Windows EXE` 记录，在
 3. **⚠️ 首次启动提示“已损坏”？** 由于本项目为个人开源项目，未购买苹果开发者签名。请打开 Mac 终端，运行以下命令解除拦截：
    `sudo xattr -cr /Applications/墨墨AI.app`
 4. 再次双击即可完美运行（应用会静默驻留在右上角菜单栏）。
-
-### 🪟 Windows 用户 (Windows 10/11)
-
-👉 **下载 `MarioMakeChat-Windows.zip`** _(或前往 Actions 页面下载最新构建)_
-
-1. 下载 `.zip` 后，解压到一个**纯英文路径**的文件夹中（例如 `D:\MarioMakeChat`）。
-2. 双击运行文件夹内的 `MarioMakeChat.exe`。
-3. **⚠️ 首次启动遇到拦截怎么办？**
-   如果提示“Windows 已保护你的电脑”，点击“更多信息” -> “仍要运行”。如果被 360 拦截，请选择“添加信任”。
-4. 程序会静默在右下角系统托盘常驻，并自动打开浏览器访问 `127.0.0.1:5001`。
 
 ### 🐧 Linux / 源码开发者
 
@@ -118,7 +104,3 @@ _(进入页面后，点击最新一次绿色的 `Build Windows EXE` 记录，在
 ---
 *Made with ❤️ by FMC SMO (A 3rd-grade developer)*
 *如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下！*
-
-_Made with ❤️ by FMC SMO (A 3rd-grade developer)_
-_如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下！_
->>>>>>> Stashed changes
